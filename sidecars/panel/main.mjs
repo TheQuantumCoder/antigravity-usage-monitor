@@ -3,9 +3,36 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import http from 'node:http';
-import { SidecarApp, Response } from 'sidecar_sdk';
 
 const here = dirname(fileURLToPath(import.meta.url));
+
+// Resolve Sidecar SDK (supports both Antigravity loader and fallback paths)
+let SidecarApp, Response;
+try {
+  const sdk = await import('sidecar_sdk');
+  SidecarApp = sdk.SidecarApp;
+  Response = sdk.Response;
+} catch (e) {
+  const possiblePaths = [
+    join(os.homedir(), '.gemini', 'antigravity', 'lib', 'node_modules', 'sidecar_sdk', 'index.mjs'),
+    join(os.homedir(), '.gemini', 'config', 'node_modules', 'sidecar_sdk', 'index.mjs'),
+  ];
+  let loaded = false;
+  for (const p of possiblePaths) {
+    if (existsSync(p)) {
+      const fileUrl = new URL(`file:///${p.replace(/\\/g, '/')}`).href;
+      const sdk = await import(fileUrl);
+      SidecarApp = sdk.SidecarApp;
+      Response = sdk.Response;
+      loaded = true;
+      break;
+    }
+  }
+  if (!loaded) {
+    throw new Error('Could not locate sidecar_sdk in system or ~/.gemini');
+  }
+}
+
 const app = new SidecarApp();
 
 const LS_ADDRESS = process.env.ANTIGRAVITY_LS_ADDRESS || 'localhost:63285';
