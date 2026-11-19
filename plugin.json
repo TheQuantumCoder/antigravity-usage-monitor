@@ -1,0 +1,13 @@
+{
+  "name": "antigravity-usage-monitor",
+  "displayName": "Antigravity Usage & Model Monitor",
+  "description": "Real-time dashboard beside your chatbox showing active model, 5-hour & weekly usage quotas, reset countdowns, and plan tier.",
+  "version": "1.0.0",
+  "author": "Shivam Tiwari",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Check my current model and remaining 5-hour quota",
+    "How much weekly limit do I have left?",
+    "Show me when my quota resets"
+  ]
+}

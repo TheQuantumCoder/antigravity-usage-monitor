@@ -1,0 +1,7 @@
+{
+  "name": "antigravity-usage-monitor-panel",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Auxiliary pane UI extension for Antigravity model and quota monitoring"
+}
