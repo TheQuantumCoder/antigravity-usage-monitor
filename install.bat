@@ -2,7 +2,7 @@
 setlocal enabledelayedexpansion
 
 echo =======================================================
-echo   Antigravity Usage & Model Monitor - Installer
+echo   Antigravity Usage ^& Model Monitor - Installer
 echo =======================================================
 echo.
 
@@ -56,7 +56,7 @@ echo Next steps:
 echo  1. Open Antigravity.
 echo  2. Go to 'Customizations' on the left sidebar.
 echo  3. Select the 'Installed' tab.
-echo  4. Ensure 'Antigravity Usage & Model Monitor' is enabled.
+echo  4. Ensure 'Antigravity Usage ^& Model Monitor' is enabled.
 echo  5. In your conversation, open the top-right three-dot menu (:)
 echo     and click 'Usage Monitor' under Extensions to open it beside your chatbox!
 echo.
