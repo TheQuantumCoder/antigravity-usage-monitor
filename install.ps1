@@ -2,7 +2,7 @@
 $ErrorActionPreference = "Stop"
 
 Write-Host "=======================================================" -ForegroundColor Cyan
-Write-Host "  Antigravity Usage & Model Monitor - Installer (PowerShell)" -ForegroundColor Cyan
+Write-Host "  Antigravity Usage & Model Monitor - Installer" -ForegroundColor Cyan
 Write-Host "=======================================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -18,26 +18,22 @@ if (-not (Test-Path $TargetParent)) {
 }
 
 if (Test-Path $TargetDir) {
-    Write-Host "[*] Removing previous link/directory..." -ForegroundColor Yellow
-    cmd /c "rmdir `"$TargetDir`"" 2>$null
-    if (Test-Path $TargetDir) {
-        Remove-Item -Recurse -Force $TargetDir
-    }
+    Write-Host "[*] Refreshing plugin files..." -ForegroundColor Yellow
+    Remove-Item -Recurse -Force $TargetDir
 }
 
-Write-Host "[*] Creating link to Antigravity plugins..." -ForegroundColor Cyan
-$junctionResult = cmd /c "mklink /J `"$TargetDir`" `"$SourceDir`"" 2>&1
+Write-Host "[*] Copying plugin to Antigravity directory..." -ForegroundColor Cyan
+robocopy "$SourceDir" "$TargetDir" /MIR /XD .git node_modules /XF install.bat install.ps1 uninstall.bat /R:1 /W:1 | Out-Null
 
 if (Test-Path (Join-Path $TargetDir "plugin.json")) {
-    Write-Host "[OK] Plugin linked successfully!" -ForegroundColor Green
+    Write-Host "[OK] Plugin installed and registered successfully!" -ForegroundColor Green
 } else {
-    Write-Host "[!] Symlink failed, falling back to copy..." -ForegroundColor Yellow
-    Copy-Item -Path $SourceDir -Destination $TargetDir -Recurse -Force
-    Write-Host "[OK] Plugin copied successfully!" -ForegroundColor Green
+    Write-Host "[ERROR] Installation failed. Check permissions." -ForegroundColor Red
+    exit 1
 }
 
 Write-Host ""
 Write-Host "=======================================================" -ForegroundColor Green
 Write-Host "  Installation Completed Successfully!" -ForegroundColor Green
 Write-Host "=======================================================" -ForegroundColor Green
-Write-Host "Open Antigravity -> Customizations -> Installed tab to verify." -ForegroundColor White
+Write-Host "Open Antigravity -> Customizations -> Installed tab to see it!" -ForegroundColor White
