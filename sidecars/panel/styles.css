@@ -1,18 +1,56 @@
 :root {
-  --bg-color: var(--background, #0f172a);
-  --card-bg: var(--card, #1e293b);
-  --card-border-color: var(--card-border, var(--border, rgba(255, 255, 255, 0.1)));
-  --text-primary: var(--foreground, #f8fafc);
-  --text-secondary: var(--secondary-foreground, #94a3b8);
-  --text-muted: var(--muted-foreground, #64748b);
-  --accent-color: var(--primary, #3b82f6);
-  --success-color: #10b981;
-  --warning-color: #f59e0b;
-  --danger-color: #ef4444;
-  --radius-lg: 14px;
-  --radius-md: 10px;
-  --radius-sm: 6px;
-  --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --bg-color: var(--background, #111318);
+  --card-bg: var(--card, #1d2026);
+  --surface-high: #282a31;
+  --secondary-container: #33445b;
+  --on-secondary-container: #d3e3fd;
+  --card-border-color: var(--card-border, var(--border, #3e4149));
+  --text-primary: var(--foreground, #e3e2e6);
+  --text-secondary: var(--secondary-foreground, #c4c6d0);
+  --text-muted: var(--muted-foreground, #9aa0a6);
+  --accent-color: var(--primary, #a8c7fa);
+  --success-color: #34d399;
+  --warning-color: #fbbf24;
+  --danger-color: #f87171;
+  --track-color: rgba(255, 255, 255, 0.1);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --font-family: "Segoe UI Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  --bg-color: #111318;
+  --card-bg: #1d2026;
+  --surface-high: #282a31;
+  --secondary-container: #33445b;
+  --on-secondary-container: #d3e3fd;
+  --card-border-color: #3e4149;
+  --text-primary: #e3e2e6;
+  --text-secondary: #c4c6d0;
+  --text-muted: #9aa0a6;
+  --accent-color: #a8c7fa;
+  --success-color: #34d399;
+  --warning-color: #fbbf24;
+  --danger-color: #f87171;
+  --track-color: #2d3139;
+}
+
+:root[data-theme="light"] {
+  --bg-color: #f8f9fa;
+  --card-bg: #ffffff;
+  --surface-high: #eaeff5;
+  --secondary-container: #d3e3fd;
+  --on-secondary-container: #041e49;
+  --card-border-color: #d3d7dd;
+  --text-primary: #1a1c1e;
+  --text-secondary: #44474e;
+  --text-muted: #5f6368;
+  --accent-color: #0b57d0;
+  --success-color: #0f9d58;
+  --warning-color: #e37400;
+  --danger-color: #d93025;
+  --track-color: #e1e5ec;
 }
 
 * {
@@ -60,17 +98,17 @@ body {
   width: 32px;
   height: 32px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #3b82f6, #06b6d4);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.35);
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
 .logo-icon {
-  width: 18px;
-  height: 18px;
+  width: 32px;
+  height: 32px;
+  display: block;
 }
 
 .title-group h1 {
@@ -201,15 +239,15 @@ body {
   font-weight: 600;
   padding: 2px 8px;
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--surface-high);
   color: var(--text-secondary);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--card-border-color);
 }
 
 .badge-primary {
-  background: color-mix(in srgb, var(--accent-color) 20%, transparent);
-  color: color-mix(in srgb, var(--accent-color) 80%, white);
-  border-color: color-mix(in srgb, var(--accent-color) 35%, transparent);
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  border-color: transparent;
 }
 
 .badge-subtle {
@@ -302,7 +340,7 @@ body {
   text-transform: uppercase;
   padding: 1px 6px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--surface-high);
   color: var(--text-muted);
 }
 
@@ -322,7 +360,7 @@ body {
 
 .gauge-bg {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.08);
+  stroke: var(--track-color);
   stroke-width: 8;
 }
 
@@ -368,9 +406,9 @@ body {
   width: 100%;
   margin-top: 8px;
   padding: 6px 8px;
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--surface-high);
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--card-border-color);
 }
 
 .timer-label {

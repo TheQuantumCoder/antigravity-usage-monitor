@@ -27,6 +27,8 @@ const userNameEl = document.getElementById('user-name');
 const userPlanBadgeEl = document.getElementById('user-plan-badge');
 const quotaDescTextEl = document.getElementById('quota-desc-text');
 const refreshBtn = document.getElementById('refresh-btn');
+const themeToggleBtn = document.getElementById('theme-toggle-btn');
+const themeIconEl = document.getElementById('theme-icon');
 const lastUpdatedTextEl = document.getElementById('last-updated-text');
 const connStatusEl = document.getElementById('conn-status');
 
@@ -66,12 +68,24 @@ function formatRemainingTime(ms) {
 }
 
 /**
- * Choose gauge ring color based on percentage
+ * Choose gauge ring color based on percentage (Material 3 semantic tokens)
  */
 function getGaugeColor(fraction) {
-  if (fraction > 0.5) return '#10b981'; // Green
-  if (fraction > 0.2) return '#f59e0b'; // Amber
-  return '#ef4444'; // Red
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  if (fraction > 0.5) return isLight ? '#0f9d58' : '#34d399';
+  if (fraction > 0.2) return isLight ? '#e37400' : '#fbbf24';
+  return isLight ? '#d93025' : '#f87171';
+}
+
+function applyPanelTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('usage-monitor-theme', theme);
+  if (themeIconEl) {
+    themeIconEl.innerHTML = theme === 'light'
+      ? '<path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />'
+      : '<circle cx="12" cy="12" r="5" /><path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />';
+  }
+  if (dashboardData) renderDashboard();
 }
 
 /**
@@ -237,8 +251,16 @@ refreshBtn.addEventListener('click', () => {
   loadData(true);
 });
 
+themeToggleBtn.addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme') || 'dark';
+  applyPanelTheme(current === 'dark' ? 'light' : 'dark');
+});
+
 // Initialization
 document.addEventListener('DOMContentLoaded', () => {
+  const savedTheme = localStorage.getItem('usage-monitor-theme')
+    || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  applyPanelTheme(savedTheme);
   loadData(false);
 
   // Tick countdowns every second

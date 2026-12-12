@@ -267,6 +267,18 @@ app.api(
   'GET'
 );
 
+app.api(
+  '/logo.svg',
+  () => new Response(readFileSync(join(here, '..', '..', 'assets', 'logo.svg'), 'utf8'), { contentType: 'image/svg+xml' }),
+  'GET'
+);
+
+app.api(
+  '/favicon.ico',
+  () => new Response(readFileSync(join(here, '..', '..', 'assets', 'logo.ico')), { contentType: 'image/x-icon' }),
+  'GET'
+);
+
 app.api('/api/dashboard', async () => {
   return await getDashboardData(false);
 }, 'GET');
@@ -277,3 +289,26 @@ app.api('/api/refresh', async () => {
 
 app.run();
 console.log('[antigravity-usage-monitor] Sidecar service running successfully.');
+
+// Local loopback bridge for the standalone Windows desktop widget
+const WIDGET_PORT = Number(process.env.USAGE_WIDGET_PORT) || 47821;
+const widgetServer = http.createServer(async (req, res) => {
+  res.setHeader('Content-Type', 'application/json');
+  try {
+    if (req.url === '/api/refresh' && req.method === 'POST') {
+      res.end(JSON.stringify(await getDashboardData(true)));
+    } else if (req.url === '/api/dashboard' && req.method === 'GET') {
+      res.end(JSON.stringify(await getDashboardData(false)));
+    } else {
+      res.statusCode = 404;
+      res.end(JSON.stringify({ error: 'Not found' }));
+    }
+  } catch (err) {
+    res.statusCode = 500;
+    res.end(JSON.stringify({ error: err.message }));
+  }
+});
+widgetServer.on('error', (err) => {
+  console.error('[antigravity-usage-monitor] Widget bridge error:', err.message);
+});
+widgetServer.listen(WIDGET_PORT, '127.0.0.1');
