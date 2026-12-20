@@ -128,7 +128,7 @@ function renderDashboard() {
 
   // 2. User Info
   if (dashboardData.user) {
-    userNameEl.textContent = dashboardData.user.name || dashboardData.user.email || 'Shivam Tiwari';
+    userNameEl.textContent = dashboardData.user.name || dashboardData.user.email || 'Account';
     userPlanBadgeEl.textContent = `${dashboardData.user.planName || 'Pro'} Tier`;
   }
 
